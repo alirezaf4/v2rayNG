@@ -70,7 +70,7 @@ import sh.calvin.reorderable.rememberReorderableLazyGridState
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.math.abs
 
-internal data class ServerRowUiModel(
+data class ServerRowUiModel(
     val guid: String,
     val profile: ProfileItem,
     val remarks: String,

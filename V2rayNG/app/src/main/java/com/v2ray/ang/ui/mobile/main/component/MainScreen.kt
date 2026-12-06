@@ -206,6 +206,7 @@ fun MainScreen(
                     )
             ) {
                 when (selectedTab) {
+            BottomNavTab.Routing, BottomNavTab.Settings -> Unit // Opened via onNavigate; not rendered in-screen.
                     BottomNavTab.Home -> {
                         val selectedGroupState by remember(uiState.selectedGroupId) {
                             mainViewModel.serverGroupState(uiState.selectedGroupId)
