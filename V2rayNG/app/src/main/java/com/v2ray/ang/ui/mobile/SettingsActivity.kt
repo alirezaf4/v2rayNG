@@ -1,5 +1,6 @@
 package com.v2ray.ang.ui.mobile
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.viewModels
@@ -69,7 +70,11 @@ class SettingsActivity : BaseComponentActivity() {
             viewModel = viewModel,
             onBackClick = { finish() },
             onModeHelpClicked = { viewModel.openModeHelp(this) },
-            onSystemVpnSettingsClicked = { viewModel.openSystemVpnSettings(this) }
+            onSystemVpnSettingsClicked = { viewModel.openSystemVpnSettings(this) },
+            onAboutClicked = { startActivity(Intent(this, AboutActivity::class.java)) },
+            onCheckUpdateClicked = { startActivity(Intent(this, CheckUpdateActivity::class.java)) },
+            onBackupRestoreClicked = { startActivity(Intent(this, BackupActivity::class.java)) },
+            onLogcatClicked = { startActivity(Intent(this, LogcatActivity::class.java)) }
         )
     }
 }
@@ -80,7 +85,11 @@ fun SettingsScreen(
     viewModel: SettingsViewModel,
     onBackClick: () -> Unit,
     onModeHelpClicked: () -> Unit,
-    onSystemVpnSettingsClicked: () -> Unit
+    onSystemVpnSettingsClicked: () -> Unit,
+    onAboutClicked: () -> Unit = {},
+    onCheckUpdateClicked: () -> Unit = {},
+    onBackupRestoreClicked: () -> Unit = {},
+    onLogcatClicked: () -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
@@ -93,6 +102,7 @@ fun SettingsScreen(
     var observatorySettingsExpanded by rememberSaveable { mutableStateOf(false) }
     var advancedSettingsExpanded by rememberSaveable { mutableStateOf(true) }
     var modeSettingsExpanded by rememberSaveable { mutableStateOf(true) }
+    var aboutSettingsExpanded by rememberSaveable { mutableStateOf(true) }
 
     var localDns by rememberMmkvBool(AppConfig.PREF_LOCAL_DNS_ENABLED, false)
     var fakeDns by rememberMmkvBool(AppConfig.PREF_FAKE_DNS_ENABLED, false)
@@ -720,6 +730,30 @@ fun SettingsScreen(
                             lanSharing = newValue
                         }
                     }
+                )
+            }
+
+            CollapsiblePreferenceGroupHeader(
+                title = stringResource(R.string.title_about),
+                expanded = aboutSettingsExpanded,
+                onExpandedChange = { aboutSettingsExpanded = it }
+            )
+            if (aboutSettingsExpanded) {
+                SettingsMenuItem(
+                    title = stringResource(R.string.update_check_for_update),
+                    onClick = onCheckUpdateClicked
+                )
+                SettingsMenuItem(
+                    title = stringResource(R.string.title_configuration_backup_restore),
+                    onClick = onBackupRestoreClicked
+                )
+                SettingsMenuItem(
+                    title = stringResource(R.string.title_logcat),
+                    onClick = onLogcatClicked
+                )
+                SettingsMenuItem(
+                    title = stringResource(R.string.title_about),
+                    onClick = onAboutClicked
                 )
             }
 

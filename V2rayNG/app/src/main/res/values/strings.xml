@@ -426,6 +426,11 @@
     <string name="connection_test_testing_count">Testing %d configs…</string>
     <string name="connection_test_available">Connection succeeded in %1$s</string>
     <string name="server_test_delay_value">%1$d ms</string>
+    <string name="telemetry_download">Download</string>
+    <string name="telemetry_upload">Upload</string>
+    <string name="telemetry_duration">Duration</string>
+    <string name="home_no_server_selected">No server selected</string>
+    <string name="telemetry_ping">Ping</string>
     <string name="connection_test_error">Connection test failed: %s</string>
     <string name="connection_test_fail">Internet unavailable</string>
     <string name="connection_test_error_status_code">Error code: #%d</string>
